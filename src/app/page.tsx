@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { LuArrowUp, LuArrowUpRight, LuMail } from 'react-icons/lu'
 import { Header } from '@/components/header'
 import { Projects } from '@/components/projects'
-import { copy, profile, type Language } from './content'
+import { copy, profile, repositories, type Language } from './content'
 
 function SocialLinks() {
   return (
@@ -80,6 +80,26 @@ export default function Home() {
               ))}
             </div>
           </section>
+          <section id="github" className="details">
+            <h2>{t.repositories}</h2>
+            <ul>
+              {repositories.map((repo) => (
+                <li key={repo.slug}>
+                  <a
+                    href={`${profile.github}/${repo.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      {repo[language]}
+                      <small>{repo.stack}</small>
+                    </span>
+                    <LuArrowUpRight aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section id="skills" className="details">
             <h2>{t.nav.skills}</h2>
             <dl>
@@ -92,6 +112,20 @@ export default function Home() {
                 [
                   language === 'pt' ? 'Dados' : 'Data',
                   'SQL, MySQL, PostgreSQL, MongoDB',
+                ],
+                [
+                  language === 'pt'
+                    ? 'Processamento assíncrono'
+                    : 'Async processing',
+                  language === 'pt'
+                    ? 'Filas com Amazon SQS, tarefas agendadas e processamento de arquivos'
+                    : 'Amazon SQS queues, scheduled jobs and file processing',
+                ],
+                [
+                  language === 'pt'
+                    ? 'Infraestrutura e qualidade'
+                    : 'Infrastructure and quality',
+                  'Docker, AWS, Supabase, Jest, Sentry',
                 ],
                 [
                   t.other,

@@ -24,7 +24,7 @@ export const copy = {
     github: 'Ver no GitHub',
     site: 'Visitar site',
     workTitle: 'Atuação atual',
-    jobTitle: 'Desenvolvedor de Software',
+    jobTitle: 'Desenvolvedor Full Stack',
     workplace:
       'A Sibra Tech desenvolve software sob medida e automatiza processos para pequenas empresas. Trabalho nas interfaces em React e TypeScript, nas APIs e nas integrações com outros serviços.',
     work: [
@@ -44,8 +44,9 @@ export const copy = {
       },
     ],
     about: 'Sobre mim',
+    repositories: 'No GitHub',
     bio: [
-      'Na Fábrica de Software da UFCAT, aprendi a desenvolver em equipe e a trabalhar com metodologias ágeis.',
+      'Na Fábrica de Software da UFCAT, aprendi a desenvolver em equipe e a trabalhar com metodologias ágeis. Hoje, além dos projetos profissionais, desenvolvo uma aplicação de finanças pessoais em TypeScript.',
       'Na UFCAT, trabalhei nos dois lados do serviço de cardápio do restaurante universitário. No aplicativo, os estudantes consultam o menu e avaliam as refeições. No painel web, a equipe de nutrição publica o cardápio e acompanha essas avaliações.',
       'Sou de Morrinhos, Goiás. Fiz o curso técnico em Informática no IF Goiano, me graduei em Ciência da Computação na UFCAT e hoje curso o mestrado na UFSCar.',
     ],
@@ -70,7 +71,7 @@ export const copy = {
     github: 'View on GitHub',
     site: 'Visit website',
     workTitle: 'Current work',
-    jobTitle: 'Software Developer',
+    jobTitle: 'Full Stack Developer',
     workplace:
       'Sibra Tech builds custom software and automates workflows for small businesses. I build interfaces with React and TypeScript, develop APIs and integrate external services.',
     work: [
@@ -90,8 +91,9 @@ export const copy = {
       },
     ],
     about: 'About me',
+    repositories: 'On GitHub',
     bio: [
-      'At UFCAT’s Software Factory, I learned to build software as part of a team using agile methods.',
+      'At UFCAT’s Software Factory, I learned to build software as part of a team using agile methods. Outside work, I’m building a personal finance app in TypeScript.',
       'At UFCAT, I worked on both sides of the university dining service. Students use the mobile app to check the menu and rate meals. The nutrition team uses the web dashboard to publish menus and review feedback.',
       'I’m from Morrinhos, Brazil. I studied IT at IF Goiano, earned a Computer Science degree at UFCAT and am now pursuing a master’s degree at UFSCar.',
     ],
@@ -102,6 +104,27 @@ export const copy = {
 }
 
 export type Language = keyof typeof copy
+
+export const repositories = [
+  {
+    slug: 'webscrap-site-ufcat',
+    pt: 'Coletor de notícias, eventos e editais da UFCAT',
+    en: 'UFCAT news, events and notices scraper',
+    stack: 'Python, Selenium',
+  },
+  {
+    slug: 'structurizr-spring-boot-example',
+    pt: 'Diagramas de arquitetura C4 com Structurizr',
+    en: 'C4 architecture diagrams with Structurizr',
+    stack: 'Java, Spring Boot',
+  },
+  {
+    slug: 'circle-bresenham',
+    pt: 'Simulador do algoritmo de círculo de Bresenham',
+    en: 'Bresenham’s circle algorithm simulator',
+    stack: 'JavaScript, p5.js',
+  },
+]
 
 export const projects = [
   {

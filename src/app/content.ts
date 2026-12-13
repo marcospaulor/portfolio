@@ -1,0 +1,158 @@
+export const profile = {
+  employer: 'Sibra Tech',
+  employerUrl: 'https://sibra.tech/',
+  email: 'dev.silva.marcos@gmail.com',
+  github: 'https://github.com/marcospaulor',
+  linkedin: 'https://www.linkedin.com/in/marcospaulor/',
+}
+
+export const copy = {
+  pt: {
+    nav: {
+      projects: 'Projetos',
+      work: 'Atuação',
+      about: 'Sobre',
+      skills: 'Habilidades',
+      contact: 'Contato',
+    },
+    language: 'Idioma',
+    dark: 'Ativar tema escuro',
+    light: 'Ativar tema claro',
+    role: 'Engenheiro de Software',
+    prev: 'Projeto anterior',
+    next: 'Próximo projeto',
+    github: 'Ver no GitHub',
+    site: 'Visitar site',
+    workTitle: 'Atuação atual',
+    jobTitle: 'Desenvolvedor de Software',
+    workplace:
+      'A Sibra Tech desenvolve software sob medida e automatiza processos para pequenas empresas. Trabalho nas interfaces em React e TypeScript, nas APIs e nas integrações com outros serviços.',
+    work: [
+      {
+        title: 'Sistema de gestão para relojoarias',
+        description:
+          'A oficina registra cada relógio e acompanha o conserto. Pelo aplicativo, o cliente pode aprovar o orçamento, consultar o andamento do serviço e conversar com a equipe.',
+        contribution:
+          'Desenvolvi a interface e a API de abertura de ordens de serviço, com registro de fotos e observações sobre o estado do relógio na chegada.',
+      },
+      {
+        title: 'ERP para uma rede de escolas de inglês',
+        description:
+          'O sistema reúne o atendimento a interessados, a gestão de alunos e o controle financeiro das unidades. As equipes acompanham cada aluno desde o primeiro contato até a renovação da matrícula.',
+        contribution:
+          'Na área comercial, implementei a importação de indicações em lote, o histórico de contatos e o agendamento de entrevistas com integração ao calendário.',
+      },
+    ],
+    about: 'Sobre mim',
+    bio: [
+      'Na Fábrica de Software da UFCAT, aprendi a desenvolver em equipe e a trabalhar com metodologias ágeis.',
+      'Na UFCAT, trabalhei nos dois lados do serviço de cardápio do restaurante universitário. No aplicativo, os estudantes consultam o menu e avaliam as refeições. No painel web, a equipe de nutrição publica o cardápio e acompanha essas avaliações.',
+      'Sou de Morrinhos, Goiás. Fiz o curso técnico em Informática no IF Goiano, me graduei em Ciência da Computação na UFCAT e hoje curso o mestrado na UFSCar.',
+    ],
+    talk: 'Vamos conversar?',
+    top: 'Voltar ao início',
+    other: 'Outros conhecimentos',
+  },
+  en: {
+    nav: {
+      projects: 'Projects',
+      work: 'Work',
+      about: 'About',
+      skills: 'Skills',
+      contact: 'Contact',
+    },
+    language: 'Language',
+    dark: 'Use dark theme',
+    light: 'Use light theme',
+    role: 'Software Engineer',
+    prev: 'Previous project',
+    next: 'Next project',
+    github: 'View on GitHub',
+    site: 'Visit website',
+    workTitle: 'Current work',
+    jobTitle: 'Software Developer',
+    workplace:
+      'Sibra Tech builds custom software and automates workflows for small businesses. I build interfaces with React and TypeScript, develop APIs and integrate external services.',
+    work: [
+      {
+        title: 'Repair management for watchmakers',
+        description:
+          'Watch repair shops register each watch and track its repair. Customers use the app to approve estimates, check progress and message the shop.',
+        contribution:
+          'I built the interface and API for opening repair orders, including photos and notes documenting the condition of each watch at intake.',
+      },
+      {
+        title: 'ERP for a network of English schools',
+        description:
+          'The system brings sales, student records and finances together across branches. Staff can follow each student from the first inquiry through enrollment renewal.',
+        contribution:
+          'I implemented bulk referral imports, contact history and interview scheduling with calendar integration for the sales team.',
+      },
+    ],
+    about: 'About me',
+    bio: [
+      'At UFCAT’s Software Factory, I learned to build software as part of a team using agile methods.',
+      'At UFCAT, I worked on both sides of the university dining service. Students use the mobile app to check the menu and rate meals. The nutrition team uses the web dashboard to publish menus and review feedback.',
+      'I’m from Morrinhos, Brazil. I studied IT at IF Goiano, earned a Computer Science degree at UFCAT and am now pursuing a master’s degree at UFSCar.',
+    ],
+    talk: 'Let’s talk',
+    top: 'Back to top',
+    other: 'Other skills',
+  },
+}
+
+export type Language = keyof typeof copy
+
+export const projects = [
+  {
+    id: 'mobile',
+    url: profile.github + '/ufcat_app',
+    stack: ['Flutter', 'Firebase', 'Python'],
+    pt: {
+      category: 'Aplicativo móvel',
+      name: 'UFCAT Serviços',
+      summary:
+        'Notícias, eventos e cardápios da Universidade Federal de Catalão em um só aplicativo. Integrei o conteúdo do site da universidade com um coletor em Python.',
+    },
+    en: {
+      category: 'Mobile application',
+      name: 'UFCAT Serviços',
+      summary:
+        'Campus news, events and dining menus in one app for the Federal University of Catalão. I built a Python scraper to pull in content from the university website.',
+    },
+  },
+  {
+    id: 'menu',
+    url: profile.github + '/ru-ufcat-menu',
+    stack: ['Next.js', 'Tailwind CSS', 'Firebase'],
+    pt: {
+      category: 'Aplicação web',
+      name: 'Cardápio do RU',
+      summary:
+        'Integrei o painel web ao UFCAT Serviços via Firebase. As alterações no cardápio aparecem em tempo real no aplicativo.',
+    },
+    en: {
+      category: 'Web application',
+      name: 'Dining hall menu',
+      summary:
+        'I connected the web dashboard to UFCAT Serviços through Firebase so menu changes appear in the mobile app in real time.',
+    },
+  },
+  {
+    id: 'essence',
+    url: 'https://essence-henna.vercel.app/',
+    stack: ['Branding', 'Kanban'],
+    pt: {
+      category: 'Identidade visual',
+      name: 'Essence',
+      summary:
+        'Manual interativo que reúne as diretrizes de identidade visual da Essence em uma experiência web.',
+    },
+    en: {
+      category: 'Visual identity',
+      name: 'Essence',
+      summary:
+        'An interactive web guide to the visual identity and brand guidelines of Essence.',
+    },
+  },
+] as const

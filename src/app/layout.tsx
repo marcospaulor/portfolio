@@ -1,35 +1,21 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import '@fontsource-variable/dm-sans'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-
 export const metadata: Metadata = {
-  title: 'Portfolio Marcos Paulo',
+  title: 'Marcos Paulo Rodrigues | Engenheiro de Software',
   description:
-    'Welcome to my portfolio, here is where I show my life to you guys. I hope you enjoy it.',
+    'Projetos de Marcos Paulo Rodrigues em desenvolvimento web, aplicativos móveis e APIs. Conheça o UFCAT Serviços e minha trajetória em Ciência da Computação.',
 }
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="pt-BR" className="dark">
+      <body>{children}</body>
     </html>
   )
 }

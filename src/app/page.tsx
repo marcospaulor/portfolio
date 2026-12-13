@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { usePreference } from './use-preference'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { LuArrowUp, LuArrowUpRight, LuMail } from 'react-icons/lu'
 import { Header } from '@/components/header'
 import { Projects } from '@/components/projects'
-import { copy, profile, repositories, type Language } from './content'
+import { copy, profile, repositories } from './content'
 
 function SocialLinks() {
   return (
@@ -24,24 +25,15 @@ function SocialLinks() {
 }
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>('pt')
+  const [language, setLanguage] = usePreference('language', 'pt', 'en')
   const t = copy[language]
-  useEffect(() => {
-    if (localStorage.getItem('language') === 'en') setLanguage('en')
-  }, [])
   useEffect(() => {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
     document.title = 'Marcos Paulo Rodrigues | ' + t.role
   }, [language, t.role])
   return (
     <>
-      <Header
-        language={language}
-        onLanguage={(lang) => {
-          setLanguage(lang)
-          localStorage.setItem('language', lang)
-        }}
-      />
+      <Header language={language} onLanguage={setLanguage} />
       <main>
         <h1 className="sr-only">Marcos Paulo Rodrigues — {t.role}</h1>
         <Projects language={language} />

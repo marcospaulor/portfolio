@@ -7,6 +7,7 @@ import {
   LuSun,
   LuX,
 } from 'react-icons/lu'
+import { usePreference } from '@/app/use-preference'
 import { copy, type Language } from '@/app/content'
 
 export function Header({
@@ -19,10 +20,10 @@ export function Header({
   const t = copy[language]
   const [active, setActive] = useState('projects')
   const [open, setOpen] = useState(false)
-  const [dark, setDark] = useState(true)
+  const [theme, setTheme] = usePreference('theme', 'dark', 'light')
+  const dark = theme === 'dark'
 
   useEffect(() => {
-    setDark(localStorage.getItem('theme') !== 'light')
     function update() {
       const atEnd =
         window.scrollY + window.innerHeight >=
@@ -95,10 +96,7 @@ export function Header({
           </label>
           <button
             aria-label={dark ? t.light : t.dark}
-            onClick={() => {
-              localStorage.setItem('theme', dark ? 'light' : 'dark')
-              setDark(!dark)
-            }}
+            onClick={() => setTheme(dark ? 'light' : 'dark')}
           >
             {dark ? <LuSun /> : <LuMoon />}
           </button>

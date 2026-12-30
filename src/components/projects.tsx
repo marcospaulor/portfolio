@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from 'react-icons/lu'
-import { copy, projects, type Language } from '@/app/content'
+import { copy, profile, projects, type Language } from '@/app/content'
 
 function artwork(id: (typeof projects)[number]['id']) {
   if (id === 'mobile') return '/ufcat-home.webp'
@@ -48,7 +48,6 @@ export function Projects({ language }: { language: Language }) {
                     src="/lunch.webp"
                     width={760}
                     height={1566}
-                    priority
                     unoptimized
                     alt=""
                   />
@@ -58,7 +57,6 @@ export function Projects({ language }: { language: Language }) {
                     src={artwork(id)}
                     width={840}
                     height={1724}
-                    priority
                     unoptimized
                     alt=""
                   />
@@ -73,7 +71,13 @@ export function Projects({ language }: { language: Language }) {
                 unoptimized
               />
             ) : (
-              <Image src={artwork(id)} alt="" fill unoptimized />
+              <Image
+                src={artwork(id)}
+                alt=""
+                fill
+                priority={i === 0}
+                unoptimized
+              />
             )}
           </div>
         ))}
@@ -95,9 +99,18 @@ export function Projects({ language }: { language: Language }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {project.id === 'essence' ? t.site : t.github}
+              {project.url.startsWith(profile.github) ? t.github : t.site}
               <LuArrowUpRight aria-hidden />
             </a>
+            {project.id === 'paralaxe' && (
+              <p className="photo-credit">
+                {language === 'pt' ? 'Foto de origem' : 'Source photo'}{' '}
+                <a href="https://www.eso.org/public/images/uhd_beletsky_alma_04/">
+                  ESO/Y. Beletsky
+                </a>{' '}
+                (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+              </p>
+            )}
           </div>
         </div>
         <div className="controls">

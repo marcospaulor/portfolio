@@ -341,6 +341,15 @@ h2 {
   padding-block: clamp(46px, 8vh, 120px) clamp(30px, 5vh, 70px);
   gap: 30px;
 }
+.photo-credit {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #a2a6ad;
+}
+.photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .category {
   color: #ced2da;
   font-size: 14px;
@@ -486,7 +495,7 @@ h2 {
   button,
   .primary,
   .primary svg {
-    transition: all 0.22s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
   }
   .primary:hover svg {
     transform: translate(2px, -2px);
@@ -658,7 +667,7 @@ h2 {
     0 0 0 2px #989fa1,
     0 40px 80px #000a;
 }
-.strip button:first-child img {
+.strip img[src*="ufcat-home"] {
   object-position: 50% 10%;
 }
 @media (max-width: 800px) {

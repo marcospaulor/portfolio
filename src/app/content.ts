@@ -128,6 +128,23 @@ export const repositories = [
 
 export const projects = [
   {
+    id: 'paralaxe',
+    url: 'https://marcospaulor.github.io/paralaxe/',
+    stack: ['React', 'TypeScript', 'Three.js'],
+    pt: {
+      category: 'Astronomia em 3D',
+      name: 'Paralaxe',
+      summary:
+        'Escolha uma foto do céu noturno e veja quais estrelas aparecem nela. Gire a cena em 3D para descobrir a distância entre elas. A foto fica no seu dispositivo.',
+    },
+    en: {
+      category: '3D astronomy',
+      name: 'Paralaxe',
+      summary:
+        'Choose a night sky photo to identify the stars in it. Rotate the 3D scene to see how far apart they are. Your photo stays on your device.',
+    },
+  },
+  {
     id: 'mobile',
     url: profile.github + '/ufcat_app',
     stack: ['Flutter', 'Firebase', 'Python'],

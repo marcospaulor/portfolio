@@ -1,10 +1,13 @@
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   LuArrowLeft,
   LuArrowRight,
   LuArrowUpRight,
   LuLock,
+  LuPause,
+  LuPlay,
+  LuMaximize2,
   LuChevronLeft,
   LuChevronRight,
   LuRotateCw,
@@ -15,6 +18,78 @@ function artwork(id: (typeof projects)[number]['id']) {
   if (id === 'mobile') return '/ufcat-home.webp'
   if (id === 'menu') return '/ru-menu.webp'
   return '/' + id + '.webp'
+}
+
+function ParalaxeVideo({ language }: { language: Language }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const manualPause = useRef(false)
+  const [playing, setPlaying] = useState(false)
+  const pt = language === 'pt'
+
+  useEffect(() => {
+    const video = ref.current!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    function sync() {
+      if (
+        !visible ||
+        document.hidden ||
+        reduced.matches ||
+        manualPause.current
+      ) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(video)
+    document.addEventListener('visibilitychange', sync)
+    reduced.addEventListener('change', sync)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      reduced.removeEventListener('change', sync)
+    }
+  }, [])
+
+  return (
+    <button
+      type="button"
+      className="sky-photo phone"
+      aria-label={
+        playing
+          ? pt
+            ? 'Pausar vídeo'
+            : 'Pause video'
+          : pt
+            ? 'Reproduzir vídeo'
+            : 'Play video'
+      }
+      onClick={() => {
+        const video = ref.current!
+        manualPause.current = !video.paused
+        if (video.paused) video.play().catch(() => {})
+        else video.pause()
+      }}
+    >
+      <video
+        ref={ref}
+        src="/paralaxe.mp4"
+        poster="/paralaxe-original.jpg"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <span aria-hidden>{playing ? <LuPause /> : <LuPlay />}</span>
+    </button>
+  )
 }
 
 export function Projects({ language }: { language: Language }) {
@@ -107,43 +182,39 @@ export function Projects({ language }: { language: Language }) {
               <LuArrowUpRight aria-hidden />
             </a>
             {project.id === 'paralaxe' && (
-              <p className="photo-credit">
-                {language === 'pt' ? 'Foto de origem' : 'Source photo'}{' '}
-                <a href="https://www.eso.org/public/images/uhd_beletsky_alma_04/">
-                  ESO/Y. Beletsky
-                </a>{' '}
-                (
-                <a href="https://creativecommons.org/licenses/by/4.0/">
-                  CC BY 4.0
+              <>
+                <a
+                  className="video-link"
+                  href="/paralaxe.mp4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <LuMaximize2 aria-hidden />
+                  {language === 'pt' ? 'Ampliar vídeo' : 'Expand video'}
                 </a>
-                )
-              </p>
+                <p className="photo-credit">
+                  <a
+                    href="/paralaxe-original.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {language === 'pt' ? 'Foto original' : 'Original photo'}
+                  </a>{' '}
+                  <a href="https://www.eso.org/public/images/uhd_beletsky_alma_04/">
+                    ESO/Y. Beletsky
+                  </a>{' '}
+                  (
+                  <a href="https://creativecommons.org/licenses/by/4.0/">
+                    CC BY 4.0
+                  </a>
+                  )
+                </p>
+              </>
             )}
           </div>
           {project.id === 'paralaxe' && (
             <div className="comparison">
-              <a
-                className="sky-photo phone"
-                href="/paralaxe-original.jpg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/paralaxe-original.jpg"
-                  width={1280}
-                  height={853}
-                  sizes="(max-width: 800px) 35vw, 22vw"
-                  preload
-                  alt={
-                    language === 'pt'
-                      ? 'Via Láctea sobre o deserto do Atacama'
-                      : 'Milky Way over the Atacama Desert'
-                  }
-                />
-                <span>
-                  {language === 'pt' ? 'Foto original' : 'Original photo'}
-                </span>
-              </a>
+              <ParalaxeVideo language={language} />
               <a
                 className="sky-browser"
                 href="/paralaxe.webp"

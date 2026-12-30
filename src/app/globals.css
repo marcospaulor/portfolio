@@ -762,7 +762,7 @@ h2 {
 .sky-photo {
   display: block;
   width: 26%;
-  aspect-ratio: 0.5;
+  aspect-ratio: 9 / 16;
   top: 14%;
   left: 4%;
   transform: perspective(135cqw) rotateY(10deg) rotateZ(-8deg);
@@ -773,10 +773,11 @@ h2 {
     0.5cqw 0.3cqw 0 #353946,
     1cqw 2cqw 4cqw #000a;
 }
-.sky-photo img {
+.sky-photo video {
+  width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 52% 50%;
+  object-fit: contain;
+  border-radius: 10% / 5%;
 }
 .sky-photo:before {
   content: '';
@@ -790,13 +791,34 @@ h2 {
 }
 .sky-photo span {
   position: absolute;
-  bottom: 7%;
-  left: 0;
-  width: 100%;
-  text-align: center;
+  bottom: 6%;
+  right: 10%;
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 4cqw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0009;
   color: white;
-  font-size: 1.8cqw;
-  text-shadow: 0 1px 4px black;
+  font-size: 14px;
+}
+.video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 16px;
+  color: white;
+  font-size: 14px;
+}
+.video-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+@media (max-width: 365px) {
+  .video-link {
+    margin-left: 10px;
+    font-size: 13px;
+  }
 }
 @media (max-width: 800px) {
   #projects:has(.comparison)::before {

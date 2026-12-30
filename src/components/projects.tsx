@@ -118,12 +118,13 @@ export function Projects({ language }: { language: Language }) {
           move(dx < 0 ? 1 : -1)
       }}
     >
-      <div className="backdrop" aria-hidden>
+      <div className="backdrop">
         {projects.map(({ id }) =>
           id === 'paralaxe' ? null : (
             <div
               key={id}
               className={`frame ${id} ${project.id === id ? 'selected' : ''}`}
+              aria-hidden={project.id !== id}
             >
               {id === 'mobile' ? (
                 <>
@@ -143,6 +144,33 @@ export function Projects({ language }: { language: Language }) {
                       height={1724}
                       unoptimized
                       alt=""
+                    />
+                  </div>
+                </>
+              ) : id === 'finance' ? (
+                <>
+                  <Image
+                    src={artwork(id)}
+                    width={1680}
+                    height={1050}
+                    unoptimized
+                    alt={
+                      language === 'pt'
+                        ? 'Visão geral da carteira fictícia, com patrimônio e gráfico de desempenho comparado ao CDI e ao Ibovespa'
+                        : 'Overview of the fictional portfolio, with its total value and a performance chart against the CDI rate and the Ibovespa index'
+                    }
+                  />
+                  <div className="phone dividends">
+                    <Image
+                      src="/finance-dividends.webp"
+                      width={770}
+                      height={1608}
+                      unoptimized
+                      alt={
+                        language === 'pt'
+                          ? 'Tela de dividendos no celular, com total recebido, número de pagamentos e média por pagamento'
+                          : 'Dividends screen on a phone, with the total received, number of payments and average payment'
+                      }
                     />
                   </div>
                 </>

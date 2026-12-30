@@ -46,7 +46,7 @@ export const copy = {
     about: 'Sobre mim',
     repositories: 'No GitHub',
     bio: [
-      'Na Fábrica de Software da UFCAT, aprendi a desenvolver em equipe e a trabalhar com metodologias ágeis. Hoje, além dos projetos profissionais, desenvolvo uma aplicação de finanças pessoais em TypeScript.',
+      'Na Fábrica de Software da UFCAT, aprendi a desenvolver em equipe e a trabalhar com metodologias ágeis. Hoje, além dos projetos profissionais, desenvolvo a Carteira de investimentos, uma aplicação de finanças pessoais em TypeScript.',
       'Na UFCAT, trabalhei nos dois lados do serviço de cardápio do restaurante universitário. No aplicativo, os estudantes consultam o menu e avaliam as refeições. No painel web, a equipe de nutrição publica o cardápio e acompanha essas avaliações.',
       'Sou de Morrinhos, Goiás. Fiz o curso técnico em Informática no IF Goiano, me graduei em Ciência da Computação na UFCAT e hoje curso o mestrado na UFSCar.',
     ],
@@ -93,7 +93,7 @@ export const copy = {
     about: 'About me',
     repositories: 'On GitHub',
     bio: [
-      'At UFCAT’s Software Factory, I learned to build software as part of a team using agile methods. Outside work, I’m building a personal finance app in TypeScript.',
+      'At UFCAT’s Software Factory, I learned to build software as part of a team using agile methods. Outside work, I’m building Investment portfolio, a personal finance app in TypeScript.',
       'At UFCAT, I worked on both sides of the university dining service. Students use the mobile app to check the menu and rate meals. The nutrition team uses the web dashboard to publish menus and review feedback.',
       'I’m from Morrinhos, Brazil. I studied IT at IF Goiano, earned a Computer Science degree at UFCAT and am now pursuing a master’s degree at UFSCar.',
     ],
@@ -142,6 +142,23 @@ export const projects = [
       name: 'Paralaxe',
       summary:
         'Identify stars in a night sky photo and explore their distances in 3D. On your phone, point the camera at the sky to see constellations live. Your photo stays on your device.',
+    },
+  },
+  {
+    id: 'finance',
+    url: 'https://financial-saas-nu.vercel.app/',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    pt: {
+      category: 'Finanças pessoais',
+      name: 'Carteira de investimentos',
+      summary:
+        'Acompanhe ativos da B3, dividendos e o desempenho da carteira. Simule também como distribuir um novo aporte. A demonstração usa uma carteira fictícia e dispensa cadastro.',
+    },
+    en: {
+      category: 'Personal finance',
+      name: 'Investment portfolio',
+      summary:
+        'Track Brazilian stocks and funds, dividends and portfolio performance. You can also simulate how to split a new contribution. The app is in Portuguese. Its demo uses a fictional portfolio and needs no sign-up.',
     },
   },
   {

@@ -699,16 +699,48 @@ h2 {
   align-items: center;
 }
 #projects:has(.comparison) {
-  background: #060709;
+  background: #060817;
 }
-#projects:has(.comparison)::before {
+#projects:has(.comparison)::before,
+#projects:has(.comparison)::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -2;
+  pointer-events: none;
+}
+#projects:has(.comparison)::before {
+  background: url('/orion.svg') center 40% / cover;
+  mask-image: linear-gradient(black, #0004 32%, transparent 77%);
+}
+#projects:has(.comparison)::after {
+  --radius: max(150vw, 700px);
+  --edge: calc(100% - clamp(115px, 17vh, 175px));
   background:
-    linear-gradient(90deg, #060709 12%, #060709e8 34%, #080d24a8 75%),
-    url('/paralaxe-original.jpg') center 40% / cover;
+    radial-gradient(
+      circle at 50% calc(var(--edge) + var(--radius)),
+      #070a1b calc(var(--radius) - 2px),
+      #c5d4ff var(--radius),
+      #8ea4e056 calc(var(--radius) + 3px),
+      #8ea4e01e calc(var(--radius) + 28px),
+      transparent calc(var(--radius) + 110px)
+    ),
+    radial-gradient(ellipse 70% 42% at 50% var(--edge), #1b2347, transparent);
+  mask-image: linear-gradient(90deg, transparent 10%, black 42%, black 58%, transparent 90%);
+}
+#projects:has(.comparison) .primary {
+  background: #ece7da;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #projects:has(.comparison)::after {
+    animation: sunrise 1.6s ease-out;
+  }
+  @keyframes sunrise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
 }
 .comparison {
   position: relative;
@@ -842,10 +874,8 @@ h2 {
   }
 }
 @media (max-width: 800px) {
-  #projects:has(.comparison)::before {
-    background:
-      linear-gradient(#0a102777, #060709 55%),
-      url('/paralaxe-original.jpg') top center/cover;
+  #projects:has(.comparison)::after {
+    --edge: calc(clamp(0px, 63.4vw, 366px) + 28px);
   }
   .showcase:has(.comparison) {
     padding-top: 30px;

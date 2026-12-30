@@ -135,13 +135,13 @@ export const projects = [
       category: 'Astronomia em 3D',
       name: 'Paralaxe',
       summary:
-        'Escolha uma foto do céu noturno e veja quais estrelas aparecem nela. Gire a cena em 3D para descobrir a distância entre elas. A foto fica no seu dispositivo.',
+        'Identifique estrelas em uma foto do céu e explore suas distâncias em 3D. No celular, aponte a câmera para ver as constelações ao vivo. A foto fica no seu dispositivo.',
     },
     en: {
       category: '3D astronomy',
       name: 'Paralaxe',
       summary:
-        'Choose a night sky photo to identify the stars in it. Rotate the 3D scene to see how far apart they are. Your photo stays on your device.',
+        'Identify stars in a night sky photo and explore their distances in 3D. On your phone, point the camera at the sky to see constellations live. Your photo stays on your device.',
     },
   },
   {

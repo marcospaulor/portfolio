@@ -570,7 +570,7 @@ h2 {
     gap: 9px;
   }
   .strip button {
-    width: min(13vw, 83px);
+    width: min(11vw, 83px);
     aspect-ratio: 1.35;
   }
   .strip button[aria-pressed='true'] {
@@ -627,6 +627,9 @@ h2 {
   filter: blur(4px) grayscale(100%);
   mix-blend-mode: luminosity;
 }
+.frame.finance {
+  background: radial-gradient(ellipse at 64% 38%, #1d5a50, #0b2a29 38%, #060709 72%);
+}
 .phone {
   position: absolute;
   width: min(33%, 39svh);
@@ -657,7 +660,7 @@ h2 {
   transform: translate(-50%, -50%) perspective(1150px) rotateY(-13deg)
     rotateZ(11deg);
 }
-.frame.menu img {
+.frame:is(.menu, .finance) > img {
   position: absolute;
   object-fit: contain;
   width: 77%;
@@ -670,6 +673,13 @@ h2 {
   box-shadow:
     0 0 0 2px #989fa1,
     0 40px 80px #000a;
+}
+.phone.dividends {
+  width: min(21%, 27svh);
+  left: 87%;
+  top: 60%;
+  transform: translate(-50%, -50%) perspective(1150px) rotateY(-13deg)
+    rotateZ(4deg);
 }
 .strip img[src*='ufcat-home'] {
   object-position: 50% 10%;
@@ -686,7 +696,12 @@ h2 {
     left: 75%;
     top: 45%;
   }
-  .frame.menu img {
+  .phone.dividends {
+    width: min(26%, 17svh);
+    left: 84%;
+    top: 56%;
+  }
+  .frame:is(.menu, .finance) > img {
     width: 86%;
     left: 50%;
     border-width: 5px;

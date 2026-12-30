@@ -695,54 +695,125 @@ h2 {
 
 .presentation:has(.comparison) {
   display: grid;
-  grid-template-columns: 39% 57%;
-  gap: 4%;
+  grid-template-columns: 39% 61%;
   align-items: center;
 }
 #projects:has(.comparison) {
-  background: radial-gradient(ellipse at 76% 42%, #151a32, #060709 62%);
+  background: #060709;
+}
+#projects:has(.comparison)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #060709 12%, #060709e8 34%, #080d24a8 75%),
+    url('/paralaxe-original.jpg') center 40% / cover;
 }
 .comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  position: relative;
+  aspect-ratio: 1.42;
+  container-type: inline-size;
+  isolation: isolate;
 }
-.comparison a {
-  color: #cfd4e1;
-  font-size: 14px;
+.sky-browser {
+  position: absolute;
+  width: 79%;
+  right: 1%;
+  top: 2%;
+  transform: perspective(160cqw) rotateY(-12deg) rotateZ(5deg);
+  overflow: hidden;
+  border-radius: 1.8cqw;
+  background: #222534;
+  border: 1px solid #aab2cb;
+  box-shadow:
+    0 0 0 0.35cqw #161828,
+    0 3cqw 6cqw #000b;
 }
-.comparison a:hover {
-  color: white;
+.browser-bar,
+.browser-bar span {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
 }
-.comparison svg {
-  display: inline;
-  margin-left: 4px;
+.browser-bar {
+  height: 5.5cqw;
+  padding: 0 2cqw;
+  color: #d5d8e5;
+  font-size: 1.65cqw;
 }
-.comparison img {
-  width: 100%;
-  aspect-ratio: 4/5;
+.browser-bar span {
+  background: #121523;
+  border-radius: 1cqw;
+  font-size: 1.48cqw;
+  padding: 0.5cqw 6cqw;
+  margin: auto;
+}
+.browser-bar i {
+  width: 1.1cqw;
+  height: 1.1cqw;
+  background: #ff665b;
+  box-shadow:
+    1.85cqw 0 #ffbf46,
+    3.7cqw 0 #42cc66;
+  border-radius: 50%;
+  margin-right: 5cqw;
+}
+.sky-photo {
+  display: block;
+  width: 26%;
+  aspect-ratio: 0.5;
+  top: 14%;
+  left: 4%;
+  transform: perspective(135cqw) rotateY(10deg) rotateZ(-8deg);
+  z-index: 1;
+  padding: 0.85cqw;
+  box-shadow:
+    inset 0 0 0 0.26cqw #a7acb5,
+    0.5cqw 0.3cqw 0 #353946,
+    1cqw 2cqw 4cqw #000a;
+}
+.sky-photo img {
+  height: 100%;
   object-fit: cover;
-  border: 1px solid #ffffff26;
-  border-radius: 12px;
-  margin-bottom: 12px;
+  object-position: 52% 50%;
+}
+.sky-photo:before {
+  content: '';
+  position: absolute;
+  top: 4%;
+  left: 34%;
+  width: 32%;
+  height: 4%;
+  border-radius: 9em;
+  background: #060709;
+}
+.sky-photo span {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 1.8cqw;
+  text-shadow: 0 1px 4px black;
 }
 @media (max-width: 800px) {
+  #projects:has(.comparison)::before {
+    background:
+      linear-gradient(#0a102777, #060709 55%),
+      url('/paralaxe-original.jpg') top center/cover;
+  }
   .showcase:has(.comparison) {
-    padding-top: 24px;
+    padding-top: 30px;
   }
   .presentation:has(.comparison) {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
   .comparison {
     grid-row: 1;
-    gap: 8px;
-  }
-  .comparison img {
-    aspect-ratio: 1;
-    margin-bottom: 7px;
-  }
-  .comparison a {
-    font-size: clamp(11px, 3vw, 14px);
+    width: min(100%, 520px);
+    margin: auto;
   }
 }

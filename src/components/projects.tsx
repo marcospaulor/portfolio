@@ -1,6 +1,14 @@
 import Image from 'next/image'
 import { useRef, useState } from 'react'
-import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from 'react-icons/lu'
+import {
+  LuArrowLeft,
+  LuArrowRight,
+  LuArrowUpRight,
+  LuLock,
+  LuChevronLeft,
+  LuChevronRight,
+  LuRotateCw,
+} from 'react-icons/lu'
 import { copy, profile, projects, type Language } from '@/app/content'
 
 function artwork(id: (typeof projects)[number]['id']) {
@@ -115,6 +123,7 @@ export function Projects({ language }: { language: Language }) {
           {project.id === 'paralaxe' && (
             <div className="comparison">
               <a
+                className="sky-photo phone"
                 href="/paralaxe-original.jpg"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -123,7 +132,7 @@ export function Projects({ language }: { language: Language }) {
                   src="/paralaxe-original.jpg"
                   width={1280}
                   height={853}
-                  sizes="(max-width: 800px) 45vw, 26vw"
+                  sizes="(max-width: 800px) 35vw, 22vw"
                   preload
                   alt={
                     language === 'pt'
@@ -131,16 +140,26 @@ export function Projects({ language }: { language: Language }) {
                       : 'Milky Way over the Atacama Desert'
                   }
                 />
-                {language === 'pt'
-                  ? 'Antes · Foto original'
-                  : 'Before · Original photo'}
-                <LuArrowUpRight aria-hidden />
+                <span>
+                  {language === 'pt' ? 'Foto original' : 'Original photo'}
+                </span>
               </a>
               <a
+                className="sky-browser"
                 href="/paralaxe.webp"
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <div className="browser-bar" aria-hidden="true">
+                  <i />
+                  <LuChevronLeft />
+                  <LuChevronRight />
+                  <span>
+                    <LuLock />
+                    marcospaulor.github.io/paralaxe/
+                  </span>
+                  <LuRotateCw />
+                </div>
                 <Image
                   src="/paralaxe.webp"
                   width={1440}
@@ -149,12 +168,10 @@ export function Projects({ language }: { language: Language }) {
                   unoptimized
                   alt={
                     language === 'pt'
-                      ? 'Mapa das estrelas identificadas na foto'
-                      : 'Map of the stars identified in the photo'
+                      ? 'Mapa 3D das estrelas identificadas na foto'
+                      : '3D map of the stars identified in the photo'
                   }
                 />
-                {language === 'pt' ? 'Depois · Cena 3D' : 'After · 3D view'}
-                <LuArrowUpRight aria-hidden />
               </a>
             </div>
           )}

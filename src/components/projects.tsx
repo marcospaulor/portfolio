@@ -36,54 +36,50 @@ export function Projects({ language }: { language: Language }) {
       }}
     >
       <div className="backdrop" aria-hidden>
-        {projects.map(({ id }, i) => (
-          <div
-            key={id}
-            className={`frame ${id} ${index === i ? 'selected' : ''}`}
-          >
-            {id === 'mobile' ? (
-              <>
-                <div className="phone lunch">
-                  <Image
-                    src="/lunch.webp"
-                    width={760}
-                    height={1566}
-                    unoptimized
-                    alt=""
-                  />
-                </div>
-                <div className="phone app">
-                  <Image
-                    src={artwork(id)}
-                    width={840}
-                    height={1724}
-                    unoptimized
-                    alt=""
-                  />
-                </div>
-              </>
-            ) : id === 'menu' ? (
-              <Image
-                src={artwork(id)}
-                alt=""
-                width={1680}
-                height={1050}
-                unoptimized
-              />
-            ) : (
-              <Image
-                src={artwork(id)}
-                alt=""
-                fill
-                priority={i === 0}
-                unoptimized
-              />
-            )}
-          </div>
-        ))}
+        {projects.map(({ id }) =>
+          id === 'paralaxe' ? null : (
+            <div
+              key={id}
+              className={`frame ${id} ${project.id === id ? 'selected' : ''}`}
+            >
+              {id === 'mobile' ? (
+                <>
+                  <div className="phone lunch">
+                    <Image
+                      src="/lunch.webp"
+                      width={760}
+                      height={1566}
+                      unoptimized
+                      alt=""
+                    />
+                  </div>
+                  <div className="phone app">
+                    <Image
+                      src={artwork(id)}
+                      width={840}
+                      height={1724}
+                      unoptimized
+                      alt=""
+                    />
+                  </div>
+                </>
+              ) : id === 'menu' ? (
+                <Image
+                  src={artwork(id)}
+                  alt=""
+                  width={1680}
+                  height={1050}
+                  unoptimized
+                />
+              ) : (
+                <Image src={artwork(id)} alt="" fill unoptimized />
+              )}
+            </div>
+          ),
+        )}
       </div>
       <div className="wrap showcase">
-        <div aria-live="polite" aria-atomic="true">
+        <div className="presentation" aria-live="polite" aria-atomic="true">
           <div key={project.id} className="story">
             <p className="category">{category}</p>
             <h2>{name}</h2>
@@ -108,10 +104,60 @@ export function Projects({ language }: { language: Language }) {
                 <a href="https://www.eso.org/public/images/uhd_beletsky_alma_04/">
                   ESO/Y. Beletsky
                 </a>{' '}
-                (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+                (
+                <a href="https://creativecommons.org/licenses/by/4.0/">
+                  CC BY 4.0
+                </a>
+                )
               </p>
             )}
           </div>
+          {project.id === 'paralaxe' && (
+            <div className="comparison">
+              <a
+                href="/paralaxe-original.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/paralaxe-original.jpg"
+                  width={1280}
+                  height={853}
+                  sizes="(max-width: 800px) 45vw, 26vw"
+                  preload
+                  alt={
+                    language === 'pt'
+                      ? 'Via Láctea sobre o deserto do Atacama'
+                      : 'Milky Way over the Atacama Desert'
+                  }
+                />
+                {language === 'pt'
+                  ? 'Antes · Foto original'
+                  : 'Before · Original photo'}
+                <LuArrowUpRight aria-hidden />
+              </a>
+              <a
+                href="/paralaxe.webp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/paralaxe.webp"
+                  width={1440}
+                  height={1040}
+                  preload
+                  unoptimized
+                  alt={
+                    language === 'pt'
+                      ? 'Mapa das estrelas identificadas na foto'
+                      : 'Map of the stars identified in the photo'
+                  }
+                />
+                {language === 'pt' ? 'Depois · Cena 3D' : 'After · 3D view'}
+                <LuArrowUpRight aria-hidden />
+              </a>
+            </div>
+          )}
         </div>
         <div className="controls">
           <div className="step">

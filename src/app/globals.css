@@ -495,7 +495,11 @@ h2 {
   button,
   .primary,
   .primary svg {
-    transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      background-color 0.22s ease,
+      color 0.22s ease;
   }
   .primary:hover svg {
     transform: translate(2px, -2px);
@@ -667,7 +671,7 @@ h2 {
     0 0 0 2px #989fa1,
     0 40px 80px #000a;
 }
-.strip img[src*="ufcat-home"] {
+.strip img[src*='ufcat-home'] {
   object-position: 50% 10%;
 }
 @media (max-width: 800px) {
@@ -686,5 +690,59 @@ h2 {
     width: 86%;
     left: 50%;
     border-width: 5px;
+  }
+}
+
+.presentation:has(.comparison) {
+  display: grid;
+  grid-template-columns: 39% 57%;
+  gap: 4%;
+  align-items: center;
+}
+#projects:has(.comparison) {
+  background: radial-gradient(ellipse at 76% 42%, #151a32, #060709 62%);
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.comparison a {
+  color: #cfd4e1;
+  font-size: 14px;
+}
+.comparison a:hover {
+  color: white;
+}
+.comparison svg {
+  display: inline;
+  margin-left: 4px;
+}
+.comparison img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+@media (max-width: 800px) {
+  .showcase:has(.comparison) {
+    padding-top: 24px;
+  }
+  .presentation:has(.comparison) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .comparison {
+    grid-row: 1;
+    gap: 8px;
+  }
+  .comparison img {
+    aspect-ratio: 1;
+    margin-bottom: 7px;
+  }
+  .comparison a {
+    font-size: clamp(11px, 3vw, 14px);
   }
 }

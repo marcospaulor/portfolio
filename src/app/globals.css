@@ -773,10 +773,10 @@ h2 {
     0.5cqw 0.3cqw 0 #353946,
     1cqw 2cqw 4cqw #000a;
 }
-.sky-photo video {
+.sky-photo img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 10% / 5%;
 }
 .sky-photo:before {
@@ -791,8 +791,29 @@ h2 {
 }
 .sky-photo span {
   position: absolute;
+  bottom: 7%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 1.8cqw;
+  text-shadow: 0 1px 4px black;
+}
+.sky-player {
+  display: block;
+  position: relative;
+  width: 100%;
+  background: #060817;
+}
+.sky-player video {
+  width: 100%;
+  aspect-ratio: 18/13;
+  object-fit: contain;
+}
+.sky-player span {
+  position: absolute;
   bottom: 6%;
-  right: 10%;
+  right: 4%;
   display: grid;
   place-items: center;
   width: clamp(24px, 4cqw, 38px);

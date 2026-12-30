@@ -59,7 +59,7 @@ function ParalaxeVideo({ language }: { language: Language }) {
   return (
     <button
       type="button"
-      className="sky-photo phone"
+      className="sky-player"
       aria-label={
         playing
           ? pt
@@ -78,8 +78,8 @@ function ParalaxeVideo({ language }: { language: Language }) {
     >
       <video
         ref={ref}
-        src="/paralaxe.mp4"
-        poster="/paralaxe-original.jpg"
+        src="/paralaxe-3d.mp4"
+        poster="/paralaxe.webp"
         muted
         loop
         playsInline
@@ -185,7 +185,7 @@ export function Projects({ language }: { language: Language }) {
               <>
                 <a
                   className="video-link"
-                  href="/paralaxe.mp4"
+                  href="/paralaxe-3d.mp4"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -214,13 +214,29 @@ export function Projects({ language }: { language: Language }) {
           </div>
           {project.id === 'paralaxe' && (
             <div className="comparison">
-              <ParalaxeVideo language={language} />
               <a
-                className="sky-browser"
-                href="/paralaxe.webp"
+                className="sky-photo phone"
+                href="/paralaxe-original.jpg"
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <Image
+                  src="/paralaxe-original.jpg"
+                  width={1280}
+                  height={853}
+                  sizes="(max-width: 800px) 35vw, 22vw"
+                  preload
+                  alt={
+                    language === 'pt'
+                      ? 'Via Láctea sobre o deserto do Atacama'
+                      : 'Milky Way over the Atacama Desert'
+                  }
+                />
+                <span>
+                  {language === 'pt' ? 'Foto original' : 'Original photo'}
+                </span>
+              </a>
+              <div className="sky-browser">
                 <div className="browser-bar" aria-hidden="true">
                   <i />
                   <LuChevronLeft />
@@ -231,19 +247,8 @@ export function Projects({ language }: { language: Language }) {
                   </span>
                   <LuRotateCw />
                 </div>
-                <Image
-                  src="/paralaxe.webp"
-                  width={1440}
-                  height={1040}
-                  preload
-                  unoptimized
-                  alt={
-                    language === 'pt'
-                      ? 'Mapa 3D das estrelas identificadas na foto'
-                      : '3D map of the stars identified in the photo'
-                  }
-                />
-              </a>
+                <ParalaxeVideo language={language} />
+              </div>
             </div>
           )}
         </div>
